@@ -1,9 +1,9 @@
-# explainer-video — core-only
+# explainer-video-core
 
-Branch ramping dari `fandiplay/explainer-video`: hanya inti mesin render,
+Repo ramping dari `fandiplay/explainer-video`: hanya inti mesin render,
 tanpa folder `docs/` (galeri thumbnail/kartu/trailer ±206 MB).
 
-Isi branch ini:
+Isi repo ini:
 
 - `core/` — mesin render: runtime Canvas/Three.js, renderer headless Chrome,
   readcheck, audio prosedural, CLI, MCP server
@@ -14,8 +14,8 @@ Isi branch ini:
 ## Clone ramping
 
 ```bash
-git clone --depth 1 --single-branch -b core-only https://github.com/fandiplay/explainer-video
-cd explainer-video
+git clone --depth 1 https://github.com/fandiplay/explainer-video-core
+cd explainer-video-core
 npm install
 ```
 
@@ -23,8 +23,8 @@ npm install
 
 - Chrome/Chromium terpasang (playwright-core hanya driver, browser tidak dibundel)
 - FFmpeg untuk menyusun frame menjadi MP4
-- Python 3 + `numpy`, `scipy`, `Pillow` untuk audio prosedural
-  (`edge-tts` hanya bila memakai narasi TTS bawaan)
+- Python 3, lalu `pip install -r requirements.txt`
+  (`numpy`, `scipy`, `Pillow` untuk audio/QA; `edge-tts` untuk narasi TTS bawaan)
 
 ## Render
 
@@ -32,5 +32,5 @@ npm install
 node core/build-film.mjs styles/<style-id>/demo/index.html --aspect 16:9 --no-voice --out out/video.mp4
 ```
 
-Galeri lengkap dan dokumentasi visual ada di branch `main`, folder `docs/`.
+Galeri lengkap dan dokumentasi visual ada di repo asal `fandiplay/explainer-video`, folder `docs/`.
 Lisensi: MIT (lihat `LICENSE`).
